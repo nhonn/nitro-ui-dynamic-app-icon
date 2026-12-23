@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["nitrodynamicappicon"],
+  "apple": {
+    "moduleName": "NitroDynamicAppIcon"
+  },
+  "android": {
+    "namespace": ["nitrodynamicappicon"],
+    "cxxLibName": "NitroDynamicAppIcon"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}
