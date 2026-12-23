@@ -1,4 +1,6 @@
 // NitroUI applies this script to its runtime library, which compiles this module's Kotlin sources.
 // Add the module's Android dependencies here.
 dependencies {
+  // Provides ProcessLifecycleOwner. NitroUI versions before 0.7.0 do not include it.
+  implementation 'androidx.lifecycle:lifecycle-process:2.6.1'
 }

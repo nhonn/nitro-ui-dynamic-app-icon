@@ -4,4 +4,11 @@ All notable changes to `nitro-dynamic-app-icon` are documented here. The format 
 
 ## [Unreleased]
 
+### Added
+
+- `DynamicAppIcon` API to switch the app icon at runtime: `isSupported`, `getAvailableIcons()`, `getCurrentIcon()`, `setIcon(name, options?)` and `resetIcon(options?)`.
+- iOS implementation based on UIKit's alternate icons, using the App Icon sets in the app's asset catalog.
+- Android implementation based on `<activity-alias>` launcher entries, named with `nitro.dynamicAppIcon.name` metadata. Changes wait until the app moves to the background, unless `applyImmediately` is `true`. A waiting change survives the end of the process.
+- Example app with `Default`, `Dark`, `Sunset` and `Mono` icons.
+
 [Unreleased]: https://github.com/nhonn/nitro-dynamic-app-icon/commits/main
