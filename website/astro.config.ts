@@ -8,7 +8,7 @@ import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
 const repo = "https://github.com/nhonn/nitro-ui-dynamic-app-icon";
 
 const nimbusConfig = defineNimbusConfig({
-  site: "https://nitro-dynamic-app-icon.otterspark.xyz",
+  site: "https://nitro-ui-dynamic-app-icon.otterspark.xyz",
   title: "nitro-ui-dynamic-app-icon",
   description:
     "Nitro module for NitroUI apps, built with Nitro 1.0 in Swift and Kotlin.",
