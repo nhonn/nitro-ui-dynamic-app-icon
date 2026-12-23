@@ -12,7 +12,7 @@
     "postinstall": "git config core.hooksPath .githooks || true; bun run specs",
     "specs": "bun run --cwd packages/nitro-dynamic-app-icon specs",
     "typecheck": "bun run --cwd packages/nitro-dynamic-app-icon typecheck && bun run --cwd example typecheck",
-    "test": "cd packages/nitro-dynamic-app-icon && bun test --pass-with-no-tests",
+    "test": "bun test ./tests ./packages/nitro-dynamic-app-icon",
     "test:ios": "bun run --cwd example nitro-ui test --platform ios",
     "test:android": "bun run --cwd example nitro-ui test --platform android",
     "example": "bun run --cwd example",
