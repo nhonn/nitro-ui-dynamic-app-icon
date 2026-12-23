@@ -3,18 +3,27 @@
 [![CI](https://github.com/nhonn/nitro-dynamic-app-icon/actions/workflows/ci.yml/badge.svg)](https://github.com/nhonn/nitro-dynamic-app-icon/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/nitro-dynamic-app-icon)](https://www.npmjs.com/package/nitro-dynamic-app-icon)
 
-Nitro module for [NitroUI](https://nitro-ui.com) apps, built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.137`).
+Switch between alternate app icons at runtime on iOS and Android in [NitroUI](https://nitro-ui.com) apps. Built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.137`).
 
 ```sh
 bun add nitro-dynamic-app-icon
 ```
 
-Requires `nitro-ui-renderer` 0.6.1 or later. Setup and API: [package README](packages/nitro-dynamic-app-icon/README.md).
+```ts
+import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+
+await DynamicAppIcon.setIcon('Dark')
+await DynamicAppIcon.resetIcon()
+```
+
+iOS uses the App Icon sets in your asset catalog, and Android uses `<activity-alias>` launcher entries. Both need a one-time native setup, described with the full API in the [package README](packages/nitro-dynamic-app-icon/README.md).
+
+Requires `nitro-ui-renderer` 0.6.1 or later.
 
 | Path                                                                 | Contents                                                                                                                                                                                                                                               |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`packages/nitro-dynamic-app-icon`](packages/nitro-dynamic-app-icon) | The published package: `DynamicAppIcon` spec, Swift and Kotlin implementations, Swift package and Gradle dependencies. See its [README](packages/nitro-dynamic-app-icon/README.md).                                                                    |
-| [`example`](example)                                                 | A NitroUI app that calls the API, and the native harness tests.                                                                                                                                                                                        |
+| [`example`](example)                                                 | A NitroUI app that switches between the `Default`, `Dark`, `Sunset` and `Mono` icons, and the native harness tests.                                                                                                                                    |
 | [`website`](website)                                                 | The documentation site, built with [Nimbus](https://nimbus-docs.com): `cd website && bun install && bun run dev`.                                                                                                                                      |
 | [`.agents/skills`](.agents/skills)                                   | Nitro and NitroUI agent skills from [margelo/react-native-skills](https://github.com/margelo/react-native-skills/tree/main/skills) and [margelo/nitro-ui](https://github.com/margelo/nitro-ui/tree/main/.agents/skills), pinned in `skills-lock.json`. |
 

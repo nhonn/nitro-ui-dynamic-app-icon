@@ -1,39 +1,41 @@
 ---
 title: Overview
-description: A Nitro 1.0 module for NitroUI apps, with Swift and Kotlin implementations behind one typed TypeScript API.
+description: Switch between alternate app icons at runtime on iOS and Android in NitroUI apps.
 sidebar:
   order: 0
 ---
 
-
-Nitro module for [NitroUI](https://nitro-ui.com) apps. The package is a Nitro 1.0 module (`nitro-core`) with Swift and Kotlin implementations behind one typed TypeScript API.
+Switch between alternate app icons at runtime in [NitroUI](https://nitro-ui.com) apps. The package is a Nitro 1.0 module (`nitro-core`) with Swift and Kotlin implementations behind one typed TypeScript API.
 
 ```sh
 bun add nitro-dynamic-app-icon
 ```
 
 <CardGrid>
-  <Card title="Synchronous calls" icon="ph:lightning" href="/api/nitro-dynamic-app-icon#add">
-    `add()` returns on the JavaScript thread, with no bridge round trip.
+  <Card title="Switch icons" icon="ph:swap" href="/api/nitro-dynamic-app-icon#set-icon">
+    `setIcon()` switches to an alternate icon by name, and `resetIcon()` restores the default.
   </Card>
-  <Card title="Async calls" icon="ph:arrows-clockwise" href="/api/nitro-dynamic-app-icon#greet">
-    `greet()` resolves a Promise computed off the JavaScript thread.
+  <Card title="List icons" icon="ph:list-bullets" href="/api/nitro-dynamic-app-icon#get-available-icons">
+    `getAvailableIcons()` reads the icons from the native project, so there is no list to keep in sync.
   </Card>
   <Card title="Zero linking" icon="ph:link" href="/getting-started/installation">
     `bun run nitro-ui prepare` finds the module and links it on both platforms.
   </Card>
-  <Card title="Native tests" icon="ph:shield-check" href="/resources/example-app">
-    Harness tests run inside the example app on a simulator and an emulator.
+  <Card title="Example app" icon="ph:device-mobile" href="/resources/example-app">
+    A NitroUI app that switches between four icons on iOS and Android.
   </Card>
 </CardGrid>
 
-## What you get
+The icons ship inside the app: you declare them in the native projects, then switch between them by name. Icons can't be downloaded or generated at runtime.
 
-| Capability       | What it does                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------ |
-| Synchronous call | `DynamicAppIcon.add(a, b)` returns on the JavaScript thread, with no bridge round trip. |
-| Async call       | `DynamicAppIcon.greet(name)` resolves a `Promise` computed off the JavaScript thread.   |
-| Native code      | Swift on iOS, Kotlin on Android, bound by Nitrogen from one `HybridObject` spec.     |
+## How it works
+
+| Platform | Icons are declared as                               | When the icon changes                                                   |
+| -------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| iOS      | App Icon sets in an asset catalog                   | Immediately. iOS shows an alert about the change.                       |
+| Android  | `<activity-alias>` entries in `AndroidManifest.xml` | When the app moves to the background, unless `applyImmediately` is set. |
+
+See [Platform behavior](/api/nitro-dynamic-app-icon#platform-behavior) for the details.
 
 ## Requirements
 
@@ -42,5 +44,5 @@ bun add nitro-dynamic-app-icon
 
 ## Next steps
 
-1. [Install the package](/getting-started/installation).
-2. Follow the [quick start](/getting-started/quick-start) to call it from your app.
+1. [Install the package](/getting-started/installation) and declare your icons.
+2. Follow the [quick start](/getting-started/quick-start) to switch the icon from your app.

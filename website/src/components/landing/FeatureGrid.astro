@@ -4,16 +4,16 @@ import SectionHeader from "./SectionHeader.astro";
 // The old site's hand-drawn 24px icons, stroked in the text colour.
 const features = [
   {
-    title: "Synchronous calls",
-    description: "add() returns on the JavaScript thread, with no bridge round trip.",
-    href: "/api/nitro-dynamic-app-icon#add",
-    paths: ["M13 3L5 14h6l-1 7 8-11h-6z"],
+    title: "Switch by name",
+    description: "setIcon() switches to an alternate icon, and resetIcon() restores the default.",
+    href: "/api/nitro-dynamic-app-icon#set-icon",
+    paths: ["M20 12a8 8 0 1 1-2.3-5.6", "M20 4v4h-4"],
   },
   {
-    title: "Async calls",
-    description: "greet() resolves a Promise computed off the JavaScript thread.",
-    href: "/api/nitro-dynamic-app-icon#greet",
-    paths: ["M20 12a8 8 0 1 1-2.3-5.6", "M20 4v4h-4"],
+    title: "List your icons",
+    description: "getAvailableIcons() reads the icons declared in the native project.",
+    href: "/api/nitro-dynamic-app-icon#get-available-icons",
+    paths: ["M5 5h5v5H5z", "M14 5h5v5h-5z", "M5 14h5v5H5z", "M14 14h5v5h-5z"],
   },
   {
     title: "Zero linking",

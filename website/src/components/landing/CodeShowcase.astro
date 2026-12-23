@@ -5,18 +5,29 @@ import { buttonSecondary } from "./buttons";
 
 const samples = [
   {
-    id: "sync",
-    label: "Sync",
+    id: "switch",
+    label: "Switch",
     code: `import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
 
-DynamicAppIcon.add(2, 3) // 5`,
+if (DynamicAppIcon.isSupported) {
+  await DynamicAppIcon.setIcon('Dark')
+}`,
   },
   {
-    id: "async",
-    label: "Async",
+    id: "list",
+    label: "List",
     code: `import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
 
-const greeting = await DynamicAppIcon.greet('Ada') // 'Hi, Ada!'`,
+DynamicAppIcon.getAvailableIcons() // ['Dark', 'Sunset']
+DynamicAppIcon.getCurrentIcon() // 'Dark'`,
+  },
+  {
+    id: "reset",
+    label: "Reset",
+    code: `import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+
+await DynamicAppIcon.resetIcon()
+DynamicAppIcon.getCurrentIcon() // undefined`,
   },
 ];
 ---
@@ -26,8 +37,8 @@ const greeting = await DynamicAppIcon.greet('Ada') // 'Hi, Ada!'`,
     <div>
       <SectionHeader
         flush
-        title="Call native code from TypeScript"
-        subtitle="Import the HybridObject and call it. Nitrogen generates the bindings."
+        title="Switch icons from TypeScript"
+        subtitle="Declare your icons in the native projects, then switch between them by name."
       />
       <a href="/api/nitro-dynamic-app-icon" class:list={[buttonSecondary, "mt-8"]}>Read the API</a>
     </div>

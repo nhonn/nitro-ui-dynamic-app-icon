@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Add nitro-dynamic-app-icon to a NitroUI app.
+description: Add nitro-dynamic-app-icon to a NitroUI app and declare your icons on iOS and Android.
 sidebar:
   order: 1
 ---
@@ -11,6 +11,96 @@ bun run nitro-ui prepare
 ```
 
 The NitroUI CLI finds the package through its `nitro.json`, generates its bindings with the app's Nitrogen, and links its Swift package into the iOS build and its Kotlin sources and Gradle dependencies into the Android runtime library. There is nothing to link by hand.
+
+Next, declare your icons in both native projects. Use the same names on both platforms so that one `setIcon` call works on each.
+
+## Set up iOS {#ios}
+
+1. Add an asset catalog, such as `Assets.xcassets`, to your app target if it doesn't have one.
+2. Add one App Icon set for the default icon and one for each alternate. Each set needs a 1024x1024 opaque PNG. The set's name is the name you pass to `setIcon`:
+
+   ```text
+   Assets.xcassets
+   ├── AppIcon.appiconset   default icon
+   ├── Dark.appiconset      setIcon('Dark')
+   └── Sunset.appiconset    setIcon('Sunset')
+   ```
+
+3. In the app target's build settings, set the default icon and list the alternates, separated by spaces:
+
+   ```text
+   ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+   ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Dark Sunset
+   ```
+
+To include every App Icon set without listing them, set **Include All App Icon Assets** (`ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS`) to `YES` instead of `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`.
+
+Xcode writes the matching `CFBundleIcons` entries to the built `Info.plist`, so you don't need to edit it.
+
+## Set up Android {#android}
+
+Android has no API for changing an icon. Instead, the app declares one launcher entry per icon and the module enables one at a time. Each entry is an exported `<activity-alias>` that opens `MainActivity`, the `NitroActivity` that hosts your app.
+
+Move the `MAIN`/`LAUNCHER` intent filter from `.MainActivity` to an enabled alias, and add a disabled alias for each alternate icon:
+
+```xml title="AndroidManifest.xml"
+<application android:label="@string/app_name" android:theme="@style/NitroUITheme">
+  <!-- No MAIN/LAUNCHER intent filter here. -->
+  <activity
+    android:name=".MainActivity"
+    android:exported="true"
+    android:launchMode="singleTask" />
+
+  <!-- Default icon: the only alias that is enabled. -->
+  <activity-alias
+    android:name=".DefaultIcon"
+    android:enabled="true"
+    android:exported="true"
+    android:icon="@mipmap/ic_launcher"
+    android:targetActivity=".MainActivity">
+    <intent-filter>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+  </activity-alias>
+
+  <!-- Alternate icon: setIcon('Dark') -->
+  <activity-alias
+    android:name=".DarkIcon"
+    android:enabled="false"
+    android:exported="true"
+    android:icon="@mipmap/ic_launcher_dark"
+    android:targetActivity=".MainActivity">
+    <intent-filter>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+    <meta-data android:name="nitro.dynamicAppIcon.name" android:value="Dark" />
+  </activity-alias>
+</application>
+```
+
+<Aside type="caution" title="Keep MainActivity out of the launcher">
+  Don't leave the `MAIN`/`LAUNCHER` intent filter on `.MainActivity`. The module only switches aliases, so the Activity would stay in the launcher as a second icon that never changes.
+</Aside>
+
+The module only finds aliases that meet these requirements:
+
+- **Exported launcher alias:** each alias has `android:exported="true"` and a `MAIN`/`LAUNCHER` intent filter.
+- **Same target:** `android:targetActivity` is the `NitroActivity` that hosts your app.
+
+Within that group:
+
+- **Default icon:** exactly one alias has `android:enabled="true"`.
+- **Alternate icons:** every other alias has `android:enabled="false"`.
+- **Names:** each alternate needs a unique name. The `nitro.dynamicAppIcon.name` metadata sets the name you pass to `setIcon`. Without it, the name is the alias's simple class name, `DarkIcon` in this example.
+- **Order:** declare each alias after the `<activity>` it targets.
+
+Keep other intent filters, such as deep links, on `.MainActivity`.
+
+## Rebuild the app
+
+Icons are part of the native build. Rebuild the app on each platform after you add, rename or remove one.
 
 ## Match the `nitro-core` version
 
@@ -35,4 +125,4 @@ Run `bun install` and `bun run nitro-ui prepare` again after adding the override
 
 ## Next
 
-Follow the [quick start](/getting-started/quick-start).
+Follow the [quick start](/getting-started/quick-start) to switch the icon.

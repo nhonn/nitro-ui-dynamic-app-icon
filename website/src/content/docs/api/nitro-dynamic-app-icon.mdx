@@ -4,23 +4,87 @@ description: API reference for the DynamicAppIcon HybridObject.
 ---
 
 ```ts
-import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+import { DynamicAppIcon, type SetIconOptions } from 'nitro-dynamic-app-icon'
 ```
 
-A `HybridObject` with Swift and Kotlin implementations. Every method is static.
+A `HybridObject` with Swift and Kotlin implementations. Every member is static.
 
-## `add` {#add}
+## `isSupported` {#is-supported}
 
 ```ts
-static add(a: number, b: number): number
+static readonly isSupported: boolean
 ```
 
-Returns `a + b`, computed synchronously on the JavaScript thread.
+Whether the app icon can be changed.
 
-## `greet` {#greet}
+- **iOS:** whether the system allows alternate icons for this app.
+- **Android:** whether the manifest declares one enabled default alias and at least one disabled alternate for the host Activity. See [Set up Android](/getting-started/installation#android).
+
+## `getAvailableIcons` {#get-available-icons}
 
 ```ts
-static greet(name: string): Promise<string>
+static getAvailableIcons(): string[]
 ```
 
-Resolves with a greeting for `name`, computed off the JavaScript thread.
+Returns the sorted names of all alternate icons declared in the native project. The default icon is not included. Use [`resetIcon`](#reset-icon) to restore it.
+
+## `getCurrentIcon` {#get-current-icon}
+
+```ts
+static getCurrentIcon(): string | undefined
+```
+
+Returns the name of the active alternate icon, or `undefined` if the default icon is active.
+
+On Android, a change that is still waiting for the app to move to the background is already reflected here.
+
+## `setIcon` {#set-icon}
+
+```ts
+static setIcon(name: string, options?: SetIconOptions): Promise<void>
+```
+
+Switches to the alternate icon with the given name, one of the names returned by [`getAvailableIcons`](#get-available-icons).
+
+On Android, the Promise resolves once the change is scheduled, unless `applyImmediately` is `true`.
+
+Rejects if no alternate icon has this name, or if [`isSupported`](#is-supported) is `false`.
+
+## `resetIcon` {#reset-icon}
+
+```ts
+static resetIcon(options?: SetIconOptions): Promise<void>
+```
+
+Restores the default app icon.
+
+On Android, the Promise resolves once the change is scheduled, unless `applyImmediately` is `true`.
+
+Rejects if [`isSupported`](#is-supported) is `false`.
+
+## `SetIconOptions` {#set-icon-options}
+
+```ts
+interface SetIconOptions {
+  applyImmediately?: boolean
+}
+```
+
+| Option             | Type      | Default | Description                                                                                 |
+| ------------------ | --------- | ------- | ------------------------------------------------------------------------------------------- |
+| `applyImmediately` | `boolean` | `false` | Android only. Switches right away instead of waiting until the app moves to the background. |
+
+## Platform behavior {#platform-behavior}
+
+### iOS
+
+- The icon changes immediately, and iOS shows an alert telling the user about it. The module only uses the public UIKit API, which has no way to hide the alert.
+- `applyImmediately` has no effect.
+
+### Android
+
+- **Changes wait for the background.** Switching launcher entries can close the running app on Android 10 and later, so by default the change is applied when the app moves to the background. A new call replaces a pending change. A pending change is stored, so if the process ends first, it is applied the next time the app moves to the background.
+- **`applyImmediately: true` can close or restart the app.** Save the user's state before you use it.
+- **The app can disappear from Recents** after a switch, because its task was started from an entry that is now disabled.
+- **The launcher can take a few seconds to refresh.** Some launchers also move the app's icon or remove its home screen shortcut.
+- **Only your icon aliases change.** Switching enables the selected alias and disables the other icon aliases of the host Activity. Other launcher entries in the app, such as ones that debug tools add, are left alone.

@@ -1,11 +1,24 @@
 ---
 title: Example app
-description: Run the NitroUI example that calls the API.
+description: Run the NitroUI example that switches between four app icons.
 sidebar:
   order: 1
 ---
 
-[`example`](https://github.com/nhonn/nitro-dynamic-app-icon/tree/master/example) is a NitroUI app that calls the API. It also holds the native [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests in `example/__tests__`.
+[`example`](https://github.com/nhonn/nitro-dynamic-app-icon/tree/master/example) is a NitroUI app that switches its own icon. It also holds the native [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests in `example/__tests__`.
+
+## Icons
+
+| Icon      | Switch to it with   | iOS icon set | Android launcher icon        |
+| --------- | ------------------- | ------------ | ---------------------------- |
+| `Default` | `resetIcon()`       | `AppIcon`    | `@mipmap/ic_launcher`        |
+| `Dark`    | `setIcon('Dark')`   | `Dark`       | `@mipmap/ic_launcher_dark`   |
+| `Sunset`  | `setIcon('Sunset')` | `Sunset`     | `@mipmap/ic_launcher_sunset` |
+| `Mono`    | `setIcon('Mono')`   | `Mono`       | `@mipmap/ic_launcher_mono`   |
+
+`Default` is only a label for the default icon. It isn't a name you can pass to `setIcon`.
+
+The iOS icon sets are in `example/ios/NitroUI/Assets.xcassets`, and the Android icons are in `example/android/app/src/main/res`.
 
 ## Run it
 
@@ -15,3 +28,5 @@ bun run nitro-ui prepare
 bun run ios --device <simulator-UDID>
 bun run android --device <adb-serial>
 ```
+
+On Android, go to the home screen after you pick an icon. The change is applied when the app moves to the background.

@@ -1,19 +1,59 @@
 ---
 title: Quick start
-description: Call nitro-dynamic-app-icon from a NitroUI app.
+description: Switch the app icon from a NitroUI app.
 sidebar:
   order: 2
 ---
 
+[Declare your icons](/getting-started/installation#ios) in the native projects first. The examples below use alternate icons named `Dark` and `Sunset`.
+
+## Switch the icon
+
 ```ts
 import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
 
-DynamicAppIcon.add(2, 3) // 5
-await DynamicAppIcon.greet('Ada') // 'Hi, Ada!'
+if (DynamicAppIcon.isSupported) {
+  await DynamicAppIcon.setIcon('Dark')
+}
 ```
 
-`add` runs synchronously on the JavaScript thread. `greet` returns a `Promise` that the native side resolves off the JavaScript thread.
+On iOS, the icon changes immediately and the system shows an alert. On Android, the icon changes once the app moves to the background.
+
+## Restore the default icon
+
+```ts
+await DynamicAppIcon.resetIcon()
+```
+
+The default icon has no name, so you can't pass it to `setIcon`.
+
+## Build an icon picker
+
+`getAvailableIcons()` returns the alternate icons, and `getCurrentIcon()` returns the active one, or `undefined` for the default icon:
+
+```ts
+DynamicAppIcon.getAvailableIcons() // ['Dark', 'Sunset']
+DynamicAppIcon.getCurrentIcon() // undefined
+
+async function selectIcon(name: string | undefined) {
+  if (name === undefined) {
+    await DynamicAppIcon.resetIcon()
+  } else {
+    await DynamicAppIcon.setIcon(name)
+  }
+}
+```
+
+## Switch immediately on Android
+
+```ts
+await DynamicAppIcon.setIcon('Dark', { applyImmediately: true })
+```
+
+<Aside type="caution">
+  This can close or restart the app on Android 10 and later. Save the user's state first.
+</Aside>
 
 ## Next
 
-See the [API reference](/api/nitro-dynamic-app-icon) for every method.
+See the [API reference](/api/nitro-dynamic-app-icon) for every method, and [Platform behavior](/api/nitro-dynamic-app-icon#platform-behavior) for the differences between iOS and Android.
