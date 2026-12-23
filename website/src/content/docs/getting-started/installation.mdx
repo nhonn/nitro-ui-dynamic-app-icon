@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Add nitro-ui-dynamic-app-icon to a NitroUI app and declare your icons on iOS and Android.
+description: Add nitro-ui-dynamic-app-icon to a NitroUI app, and declare your icons on iOS and Android by hand.
 sidebar:
   order: 1
 ---
@@ -12,7 +12,10 @@ bun run nitro-ui prepare
 
 The NitroUI CLI finds the package through its `nitro.json`, generates its bindings with the app's Nitrogen, and links its Swift package into the iOS build and its Kotlin sources and Gradle dependencies into the Android runtime library. There is nothing to link by hand.
 
-Next, declare your icons in both native projects. Use the same names on both platforms so that one `setIcon` call works on each.
+Next, add your icons to the native projects. There are two ways:
+
+- **Generate them (recommended):** put one PNG per icon in a folder and run a command. See [Generate icons](/getting-started/generate-icons).
+- **Declare them by hand:** follow [Set up iOS](#ios) and [Set up Android](#android) below. Use the same names on both platforms so that one `setIcon` call works on each.
 
 ## Set up iOS {#ios}
 

@@ -20,6 +20,7 @@ bun install # links the workspace, generates bindings and prepares the example
 | `packages/nitro-ui-dynamic-app-icon/src`                     | The TypeScript API and the `DynamicAppIcon.nitro.ts` Nitro spec. |
 | `packages/nitro-ui-dynamic-app-icon/ios`                     | The Swift implementation.                                     |
 | `packages/nitro-ui-dynamic-app-icon/android/src/main/java/…` | The Kotlin implementation.                                    |
+| `packages/nitro-ui-dynamic-app-icon/cli`                     | The `nitro-ui-dynamic-app-icon` command that generates icons. |
 | `example`                                            | A NitroUI app that calls the API, and the native tests.       |
 | `website`                                            | This documentation site.                                      |
 
@@ -36,7 +37,7 @@ bun run typecheck
 bun run test
 ```
 
-`bun run test` runs the TypeScript unit tests. Native behaviour is covered by harness tests in `example/__tests__`, which run inside the example app:
+`bun run test` runs the TypeScript unit tests, including those of the icon generator. It also checks that the example's native projects match `example/app-icons`, so run `bun run example icons` after changing that folder. Native behaviour is covered by harness tests in `example/__tests__`, which run inside the example app:
 
 ```sh
 bun run test:ios --device "<simulator name or UDID>"

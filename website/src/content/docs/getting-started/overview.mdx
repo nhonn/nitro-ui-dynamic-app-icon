@@ -21,12 +21,12 @@ bun add nitro-ui-dynamic-app-icon
   <Card title="Zero linking" icon="ph:link" href="/getting-started/installation">
     `bun run nitro-ui prepare` finds the module and links it on both platforms.
   </Card>
-  <Card title="Example app" icon="ph:device-mobile" href="/resources/example-app">
-    A NitroUI app that switches between four icons on iOS and Android.
+  <Card title="Icons from a folder" icon="ph:folder-simple" href="/getting-started/generate-icons">
+    One command generates the iOS icon sets and the Android launcher entries from your PNG files.
   </Card>
 </CardGrid>
 
-The icons ship inside the app: you declare them in the native projects, then switch between them by name. Icons can't be downloaded or generated at runtime.
+The icons ship inside the app: you add them to the native projects, [from a folder of PNG files](/getting-started/generate-icons) or by hand, then switch between them by name. Icons can't be downloaded or created at runtime.
 
 ## How it works
 
@@ -44,5 +44,7 @@ See [Platform behavior](/api/nitro-ui-dynamic-app-icon#platform-behavior) for th
 
 ## Next steps
 
-1. [Install the package](/getting-started/installation) and declare your icons.
-2. Follow the [quick start](/getting-started/quick-start) to switch the icon from your app.
+1. [Install the package](/getting-started/installation).
+2. [Generate your icons](/getting-started/generate-icons) from a folder of PNG files.
+3. Follow the [quick start](/getting-started/quick-start) to switch the icon from your app.
+4. Run the [example app](/resources/example-app) to see an icon picker.

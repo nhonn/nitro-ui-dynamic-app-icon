@@ -4,6 +4,16 @@ All notable changes to `nitro-ui-dynamic-app-icon` are documented here. The form
 
 ## [Unreleased]
 
+### Added
+
+- `nitro-ui-dynamic-app-icon` command that generates the native setup from a folder of PNG files: the iOS App Icon sets and build setting, and the Android launcher icons and `<activity-alias>` entries.
+- Optional images per icon: dark and tinted variants for iOS 18 and later, and foreground, background and monochrome layers for Android adaptive icons.
+- `--check` to fail in CI when the native projects don't match the icons folder, and `--allow-remove` to remove an icon that an earlier run declared on Android.
+
+### Changed
+
+- The example app generates its alternate icons from `example/app-icons` with `bun run icons`.
+
 ## [0.1.0] - 2026-12-23
 
 First release.

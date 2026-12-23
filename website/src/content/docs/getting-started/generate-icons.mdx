@@ -1,0 +1,79 @@
+---
+title: Generate icons
+description: Generate the iOS and Android setup of your alternate app icons from a folder of PNG files.
+sidebar:
+  order: 2
+---
+
+The package ships a `nitro-ui-dynamic-app-icon` command that sets up both native projects from a folder of images. [Install the package](/getting-started/installation) first.
+
+## Add your icons {#add}
+
+Put one 1024x1024 PNG per alternate icon in an `app-icons` folder in your app. The file name is the name you pass to `setIcon`:
+
+```text
+app-icons
+├── Dark.png      setIcon('Dark')
+└── Sunset.png    setIcon('Sunset')
+```
+
+## Run the generator {#run}
+
+Run the command in your app folder:
+
+```sh
+bun run nitro-ui-dynamic-app-icon
+```
+
+Each run makes the native projects match the folder. Run it again after you add, replace or delete a PNG, commit the generated files, and rebuild the app. It is separate from `nitro-ui prepare`, so you only need it when the icons change.
+
+## What it writes {#output}
+
+| Platform | What the generator writes |
+| -------- | ------------------------- |
+| iOS      | A `<Name>.appiconset` per icon in the asset catalog that holds your default App Icon, and the `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES` build setting. |
+| Android  | `dynamic_app_icon_<name>` launcher icons in `res/`, and the `<activity-alias>` entries between two marker comments in `AndroidManifest.xml`. The first run moves the `MAIN`/`LAUNCHER` intent filter from your Activity to the default alias. |
+
+- **Names:** a name starts with a letter and has only letters and digits. `Default` and `AppIcon` are reserved.
+- **Default icon:** the generator doesn't change it. It stays the App Icon set and the `android:icon` your app already has.
+- **Hand-written setup:** App Icon sets and build setting names you added yourself are kept. On Android, delete hand-written icon aliases and put the launcher intent filter back on the Activity before the first run.
+
+## Optional images {#optional-images}
+
+`Dark.png` is enough for both platforms. To control how an icon looks on each one, add any of these 1024x1024 PNG files next to it:
+
+| File                             | Used for                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------- |
+| `Dark.ios-dark.png`              | The icon on a dark Home Screen, on iOS 18 and later. Its background can be transparent.    |
+| `Dark.ios-tinted.png`            | The icon on a tinted Home Screen, on iOS 18 and later. Use a grayscale image.              |
+| `Dark.android-foreground.png`    | The foreground layer of the Android adaptive icon. Keep the artwork in the middle 60%.    |
+| `Dark.android-background.png`    | The background layer of the Android adaptive icon. Required with the foreground.          |
+| `Dark.android-monochrome.png`    | The layer that Android 13 and later tint for themed icons.                                |
+
+Without the two Android layers, the generator fits `Dark.png` into the visible part of the adaptive icon. Launchers then crop it to their own shape, usually a circle or rounded square, so keep the artwork away from the edges.
+
+## Remove an icon {#remove}
+
+<Aside type="caution" title="Don't remove a shipped icon">
+On an Android device where the removed icon is active, the update can leave the app without a launcher icon, and the user has to reinstall it.
+</Aside>
+
+The generator stops when a PNG is gone but `AndroidManifest.xml` still declares its icon. If no release shipped the icon, run it once with `--allow-remove`.
+
+## Check in CI {#check}
+
+`nitro-ui-dynamic-app-icon --check` changes nothing and fails if the native projects don't match the icons folder. Run it in CI to catch a folder that changed without a new run.
+
+## Options {#options}
+
+| Option                      | Default                               | Description                                                        |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------ |
+| `--icons <folder>`          | `app-icons`                           | The icons folder, relative to the app.                             |
+| `--root <app>`              | The current folder                    | The app folder with `app.json`.                                    |
+| `--asset-catalog <catalog>` | The catalog with the default App Icon | The iOS asset catalog to write to.                                 |
+| `--check`                   | Off                                   | Fails if a run would change a file, without changing it.           |
+| `--allow-remove`            | Off                                   | Lets an icon that an earlier run declared on Android be removed.   |
+
+## Next
+
+Follow the [quick start](/getting-started/quick-start) to switch the icon from your app. To declare the icons yourself instead, see [Set up iOS](/getting-started/installation#ios) and [Set up Android](/getting-started/installation#android).

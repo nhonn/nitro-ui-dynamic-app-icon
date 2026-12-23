@@ -9,16 +9,16 @@ sidebar:
 
 ## Icons
 
-| Icon      | Switch to it with   | iOS icon set | Android launcher icon        |
-| --------- | ------------------- | ------------ | ---------------------------- |
-| `Default` | `resetIcon()`       | `AppIcon`    | `@mipmap/ic_launcher`        |
-| `Dark`    | `setIcon('Dark')`   | `Dark`       | `@mipmap/ic_launcher_dark`   |
-| `Sunset`  | `setIcon('Sunset')` | `Sunset`     | `@mipmap/ic_launcher_sunset` |
-| `Mono`    | `setIcon('Mono')`   | `Mono`       | `@mipmap/ic_launcher_mono`   |
+| Icon      | Switch to it with   | iOS icon set | Android launcher icon             |
+| --------- | ------------------- | ------------ | --------------------------------- |
+| `Default` | `resetIcon()`       | `AppIcon`    | `@mipmap/ic_launcher`             |
+| `Dark`    | `setIcon('Dark')`   | `Dark`       | `@mipmap/dynamic_app_icon_dark`   |
+| `Sunset`  | `setIcon('Sunset')` | `Sunset`     | `@mipmap/dynamic_app_icon_sunset` |
+| `Mono`    | `setIcon('Mono')`   | `Mono`       | `@mipmap/dynamic_app_icon_mono`   |
 
 `Default` is only a label for the default icon. It isn't a name you can pass to `setIcon`.
 
-The iOS icon sets are in `example/ios/NitroUI/Assets.xcassets`, and the Android icons are in `example/android/app/src/main/res`.
+The alternate icons are PNG files in `example/app-icons`. Running `bun run icons` in `example` [generates](/getting-started/generate-icons) the iOS icon sets in `example/ios/NitroUI/Assets.xcassets`, and the Android icons in `example/android/app/src/main/res` with their aliases in `AndroidManifest.xml`. The generated files are committed, so you only run it after changing the folder.
 
 ## Run it
 

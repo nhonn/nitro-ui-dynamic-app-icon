@@ -8,7 +8,7 @@ import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 await DynamicAppIcon.setIcon('Dark')
 ```
 
-The icons ship inside the app: you declare them in the native projects, then switch between them by name. Icons can't be downloaded or generated at runtime.
+The icons ship inside the app: you add them to the native projects, [from a folder of PNG files](#generate-the-icons-from-a-folder) or by hand, then switch between them by name. Icons can't be downloaded or created at runtime.
 
 ## Install
 
@@ -19,7 +19,7 @@ bun run nitro-ui prepare
 
 The NitroUI CLI finds the package through its `nitro.json`, generates its bindings with the app's Nitrogen, links its Swift package into the iOS build and its Kotlin sources and Gradle dependencies into the Android runtime library.
 
-Then declare your icons for [iOS](#ios-setup) and [Android](#android-setup), and rebuild the app.
+Then [generate your icons from a folder](#generate-the-icons-from-a-folder), or declare them by hand for [iOS](#ios-setup) and [Android](#android-setup), and rebuild the app.
 
 <details>
 <summary>Matching the <code>nitro-core</code> version</summary>
@@ -34,6 +34,70 @@ The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exac
 ```
 
 </details>
+
+## Generate the icons from a folder
+
+Instead of setting up each native project by hand, put one 1024x1024 PNG per alternate icon in an `app-icons` folder in your app. The file name is the name you pass to `setIcon`:
+
+```text
+app-icons
+├── Dark.png      setIcon('Dark')
+└── Sunset.png    setIcon('Sunset')
+```
+
+Then run the generator in your app folder:
+
+```sh
+bun run nitro-ui-dynamic-app-icon
+```
+
+Each run makes the native projects match the folder. Run it again after you add, replace or delete a PNG, commit the generated files, and rebuild the app. It is separate from `nitro-ui prepare`, so you only need it when the icons change.
+
+| Platform | What the generator writes                                                                                                                                                                                                                     |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| iOS      | A `<Name>.appiconset` per icon in the asset catalog that holds your default App Icon, and the `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES` build setting.                                                                                  |
+| Android  | `dynamic_app_icon_<name>` launcher icons in `res/`, and the `<activity-alias>` entries between two marker comments in `AndroidManifest.xml`. The first run moves the `MAIN`/`LAUNCHER` intent filter from your Activity to the default alias. |
+
+- **Names:** a name starts with a letter and has only letters and digits. `Default` and `AppIcon` are reserved.
+- **Default icon:** the generator doesn't change it. It stays the App Icon set and the `android:icon` your app already has.
+- **Hand-written setup:** App Icon sets and build setting names you added yourself are kept. On Android, delete hand-written icon aliases and put the launcher intent filter back on the Activity before the first run.
+
+### Optional images
+
+`<Name>.png` is enough for both platforms. To control how an icon looks on each one, add any of these 1024x1024 PNG files next to it:
+
+| File                          | Used for                                                                                |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| `Dark.ios-dark.png`           | The icon on a dark Home Screen, on iOS 18 and later. Its background can be transparent. |
+| `Dark.ios-tinted.png`         | The icon on a tinted Home Screen, on iOS 18 and later. Use a grayscale image.           |
+| `Dark.android-foreground.png` | The foreground layer of the Android adaptive icon. Keep the artwork in the middle 60%.  |
+| `Dark.android-background.png` | The background layer of the Android adaptive icon. Required with the foreground.        |
+| `Dark.android-monochrome.png` | The layer that Android 13 and later tint for themed icons.                              |
+
+Without the two Android layers, the generator fits `Dark.png` into the visible part of the adaptive icon. Launchers then crop it to their own shape, usually a circle or rounded square, so keep the artwork away from the edges.
+
+### Remove an icon
+
+> [!WARNING]
+> Don't remove an icon that a release of your app has shipped. On an Android device where that icon is active, the update can leave the app without a launcher icon, and the user has to reinstall it.
+
+The generator stops when a PNG is gone but `AndroidManifest.xml` still declares its icon. If no release shipped the icon, run it once with `--allow-remove`.
+
+### Check in CI
+
+`nitro-ui-dynamic-app-icon --check` changes nothing and fails if the native projects don't match the icons folder. Run it in CI to catch a folder that changed without a new run.
+
+### Options
+
+| Option                      | Default                               | Description                                                      |
+| --------------------------- | ------------------------------------- | ---------------------------------------------------------------- |
+| `--icons <folder>`          | `app-icons`                           | The icons folder, relative to the app.                           |
+| `--root <app>`              | The current folder                    | The app folder with `app.json`.                                  |
+| `--asset-catalog <catalog>` | The catalog with the default App Icon | The iOS asset catalog to write to.                               |
+| `--check`                   | Off                                   | Fails if a run would change a file, without changing it.         |
+| `--allow-remove`            | Off                                   | Lets an icon that an earlier run declared on Android be removed. |
+
+To declare the icons yourself instead, follow the two sections below.
 
 ## iOS setup
 

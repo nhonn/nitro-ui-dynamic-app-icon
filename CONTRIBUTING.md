@@ -15,6 +15,7 @@ bun install          # links the workspace, generates bindings and prepares the 
 | `packages/nitro-ui-dynamic-app-icon/src`                     | The TypeScript API and the `DynamicAppIcon.nitro.ts` Nitro spec. |
 | `packages/nitro-ui-dynamic-app-icon/ios`                     | The Swift implementation.                                        |
 | `packages/nitro-ui-dynamic-app-icon/android/src/main/java/…` | The Kotlin implementation.                                       |
+| `packages/nitro-ui-dynamic-app-icon/cli`                     | The `nitro-ui-dynamic-app-icon` command that generates icons.    |
 | `example`                                                    | A NitroUI app that calls the API, and the native tests.          |
 | `website`                                                    | The documentation site.                                          |
 
@@ -33,7 +34,7 @@ bun run test
 
 `bun install` sets up a pre-commit hook (`.githooks/pre-commit`) that runs the lint, format and typecheck checks.
 
-`bun run test` runs the TypeScript unit tests, `src/**/*.test.ts`. Native behaviour is covered by [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests in `example/__tests__`, which run inside the example app:
+`bun run test` runs the TypeScript unit tests: `cli/*.test.ts` for the icon generator, and `tests/` for the example. The example test fails if the native projects don't match `example/app-icons`, so run `bun run example icons` after changing that folder. Native behaviour is covered by [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests in `example/__tests__`, which run inside the example app:
 
 ```sh
 bun run test:ios --device "<simulator name or UDID>"
@@ -56,7 +57,7 @@ bun run build   # static site in website/dist
 - Keep the Swift and Kotlin implementations in step. If a behaviour differs between platforms, document it in the package README.
 - Add an entry under `## [Unreleased]` in [`packages/nitro-ui-dynamic-app-icon/CHANGELOG.md`](packages/nitro-ui-dynamic-app-icon/CHANGELOG.md) for user-visible changes.
 - Add or update harness tests for native behaviour.
-- Update the docs in `website/src/content/docs` when the API changes.
+- Update the package README and the docs in `website/src/content/docs` when the API or the icon generator changes.
 
 ## Releasing
 
