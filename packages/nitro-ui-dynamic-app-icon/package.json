@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-dynamic-app-icon",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Switch between alternate app icons at runtime on iOS and Android in NitroUI apps, built with Nitro 1.0.",
   "type": "module",
   "module": "./src/index.ts",
