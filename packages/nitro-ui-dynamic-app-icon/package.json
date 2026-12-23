@@ -15,9 +15,14 @@
   "imports": {
     "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
   },
+  "bin": {
+    "nitro-ui-dynamic-app-icon": "./cli/bin.js"
+  },
   "files": [
     "src",
     "!src/**/*.test.ts",
+    "cli",
+    "!cli/**/*.test.ts",
     "ios",
     "android",
     "nitro.json",
