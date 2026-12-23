@@ -2,12 +2,17 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// The example declares its icons separately for Android and iOS. These tests keep the declarations in sync.
-const EXPECTED_ICONS = ['Dark', 'Mono', 'Sunset']
-
+// The example generates its native icons from `example/app-icons` with the package's CLI. These tests check that
+// the committed native projects match that folder.
 const exampleDir = join(import.meta.dir, '..', 'example')
 const androidMainDir = join(exampleDir, 'android/app/src/main')
+const iconsDir = join(exampleDir, 'app-icons')
 const assetCatalogDir = join(exampleDir, 'ios/NitroUI/Assets.xcassets')
+
+const EXPECTED_ICONS = readdirSync(iconsDir)
+  .filter((entry) => entry.endsWith('.png'))
+  .map((entry) => entry.slice(0, -'.png'.length))
+  .toSorted()
 
 const manifest = readFileSync(join(androidMainDir, 'AndroidManifest.xml'), 'utf8').replace(
   /<!--[\s\S]*?-->/g,
@@ -106,9 +111,7 @@ describe('Android manifest', () => {
   })
 
   test('every referenced launcher icon exists', () => {
-    const icons = new Set(
-      [...manifest.matchAll(/"@mipmap\/(ic_launcher\w*)"/g)].map((match) => match[1]),
-    )
+    const icons = new Set([...manifest.matchAll(/"@mipmap\/(\w+)"/g)].map((match) => match[1]))
     expect(icons.size).toBe(EXPECTED_ICONS.length + 1)
     const missing = [...icons].filter(
       (icon) => !existsSync(join(androidMainDir, 'res/mipmap-anydpi-v26', `${icon}.xml`)),
@@ -118,12 +121,30 @@ describe('Android manifest', () => {
 })
 
 describe('iOS asset catalog', () => {
+  test('has a copy of every icon', () => {
+    for (const name of EXPECTED_ICONS) {
+      const copy = readFileSync(join(assetCatalogDir, `${name}.appiconset`, `${name}.png`))
+      expect(copy.equals(readFileSync(join(iconsDir, `${name}.png`)))).toBe(true)
+    }
+  })
+
   test('contains the default app icon', () => {
     expect(getAppIconSets()).toContain('AppIcon')
   })
 })
 
+test('the native projects are up to date with the icons folder', () => {
+  const cli = join(import.meta.dir, '../packages/nitro-ui-dynamic-app-icon/cli/bin.js')
+  const result = Bun.spawnSync([process.execPath, cli, '--root', exampleDir, '--check'])
+  expect(result.stderr.toString()).toBe('')
+  expect(result.exitCode).toBe(0)
+})
+
 describe('alternate icon names', () => {
+  test('come from the icons folder', () => {
+    expect(EXPECTED_ICONS).toEqual(['Dark', 'Mono', 'Sunset'])
+  })
+
   test('match in the Android manifest', () => {
     expect(getAndroidIcons()).toEqual(EXPECTED_ICONS)
   })

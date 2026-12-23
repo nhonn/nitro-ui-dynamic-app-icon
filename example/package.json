@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "postinstall": "nitro-ui prepare",
+    "icons": "nitro-ui-dynamic-app-icon",
     "start": "nitro-ui start",
     "ios": "nitro-ui ios",
     "android": "nitro-ui android",

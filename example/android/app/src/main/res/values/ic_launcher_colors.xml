@@ -1,6 +1,3 @@
 <resources>
   <color name="ic_launcher_background">#304FFF</color>
-  <color name="ic_launcher_dark_background">#0C0C1D</color>
-  <color name="ic_launcher_sunset_background">#FF643C</color>
-  <color name="ic_launcher_mono_background">#F6F6F3</color>
 </resources>
