@@ -4,6 +4,8 @@ All notable changes to `nitro-ui-dynamic-app-icon` are documented here. The form
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 
 - `nitro-ui-dynamic-app-icon` command that generates the native setup from a folder of PNG files: the iOS App Icon sets and build setting, and the Android launcher icons and `<activity-alias>` entries.
@@ -25,5 +27,6 @@ First release.
 - Android implementation based on `<activity-alias>` launcher entries, named with `nitro.dynamicAppIcon.name` metadata. Changes wait until the app moves to the background, unless `applyImmediately` is `true`. A waiting change survives the end of the process.
 - Example app with `Default`, `Dark`, `Sunset` and `Mono` icons.
 
-[Unreleased]: https://github.com/nhonn/nitro-ui-dynamic-app-icon/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-ui-dynamic-app-icon/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nhonn/nitro-ui-dynamic-app-icon/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nhonn/nitro-ui-dynamic-app-icon/releases/tag/v0.1.0
