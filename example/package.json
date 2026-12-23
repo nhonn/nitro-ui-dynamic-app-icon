@@ -1,5 +1,5 @@
 {
-  "name": "nitro-dynamic-app-icon-example",
+  "name": "nitro-ui-dynamic-app-icon-example",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "bun check"
   },
   "dependencies": {
-    "nitro-dynamic-app-icon": "workspace:*",
+    "nitro-ui-dynamic-app-icon": "workspace:*",
     "nitro-ui-core": "0.7.0",
     "nitro-ui-renderer": "0.7.0",
     "nitro-ui-cli": "0.7.0",

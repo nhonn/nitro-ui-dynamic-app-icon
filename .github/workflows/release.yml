@@ -22,7 +22,7 @@ jobs:
       # npm trusted publishing (OIDC): no NPM_TOKEN secret, provenance is attached automatically.
       id-token: write
     env:
-      PACKAGE_DIR: packages/nitro-dynamic-app-icon
+      PACKAGE_DIR: packages/nitro-ui-dynamic-app-icon
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -75,7 +75,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag "${prerelease[@]}"
 
   # Mirrors the npm release to GitHub Packages so it shows in the repository's Packages sidebar.
-  # GitHub's npm registry only takes scoped names, so the mirror is @nhonn/nitro-dynamic-app-icon.
+  # GitHub's npm registry only takes scoped names, so the mirror is @nhonn/nitro-ui-dynamic-app-icon.
   # A separate job: if it fails, rerun it alone without touching the npm release.
   publish-github-packages:
     name: Publish to GitHub Packages
@@ -86,8 +86,8 @@ jobs:
       contents: read
       packages: write
     env:
-      PACKAGE_DIR: packages/nitro-dynamic-app-icon
-      SCOPED_NAME: '@nhonn/nitro-dynamic-app-icon'
+      PACKAGE_DIR: packages/nitro-ui-dynamic-app-icon
+      SCOPED_NAME: '@nhonn/nitro-ui-dynamic-app-icon'
     steps:
       - uses: actions/checkout@v7
       # The tarball holds only tracked files (src, ios, android, ...): no install or codegen needed.

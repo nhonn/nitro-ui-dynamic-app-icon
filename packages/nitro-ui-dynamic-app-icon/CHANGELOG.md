@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `nitro-dynamic-app-icon` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0, minor versions may contain breaking changes.
+All notable changes to `nitro-ui-dynamic-app-icon` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0, minor versions may contain breaking changes.
 
 ## [Unreleased]
 
@@ -11,4 +11,4 @@ All notable changes to `nitro-dynamic-app-icon` are documented here. The format 
 - Android implementation based on `<activity-alias>` launcher entries, named with `nitro.dynamicAppIcon.name` metadata. Changes wait until the app moves to the background, unless `applyImmediately` is `true`. A waiting change survives the end of the process.
 - Example app with `Default`, `Dark`, `Sunset` and `Mono` icons.
 
-[Unreleased]: https://github.com/nhonn/nitro-dynamic-app-icon/commits/main
+[Unreleased]: https://github.com/nhonn/nitro-ui-dynamic-app-icon/commits/main

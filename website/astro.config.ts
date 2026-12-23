@@ -5,17 +5,17 @@ import nimbus, {
 } from "@cloudflare/nimbus-docs";
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
 
-const repo = "https://github.com/nhonn/nitro-dynamic-app-icon";
+const repo = "https://github.com/nhonn/nitro-ui-dynamic-app-icon";
 
 const nimbusConfig = defineNimbusConfig({
   site: "https://nitro-dynamic-app-icon.otterspark.xyz",
-  title: "nitro-dynamic-app-icon",
+  title: "nitro-ui-dynamic-app-icon",
   description:
     "Nitro module for NitroUI apps, built with Nitro 1.0 in Swift and Kotlin.",
   locale: "en",
   github: repo,
   editPattern: `${repo}/edit/master/website/{path}`,
-  socialImageAlt: "nitro-dynamic-app-icon documentation preview",
+  socialImageAlt: "nitro-ui-dynamic-app-icon documentation preview",
   sidebar: {
     items: [
       { label: "Get started", autogenerate: { directory: "getting-started" } },

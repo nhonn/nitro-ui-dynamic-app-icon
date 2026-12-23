@@ -8,14 +8,14 @@ sidebar:
 Switch between alternate app icons at runtime in [NitroUI](https://nitro-ui.com) apps. The package is a Nitro 1.0 module (`nitro-core`) with Swift and Kotlin implementations behind one typed TypeScript API.
 
 ```sh
-bun add nitro-dynamic-app-icon
+bun add nitro-ui-dynamic-app-icon
 ```
 
 <CardGrid>
-  <Card title="Switch icons" icon="ph:swap" href="/api/nitro-dynamic-app-icon#set-icon">
+  <Card title="Switch icons" icon="ph:swap" href="/api/nitro-ui-dynamic-app-icon#set-icon">
     `setIcon()` switches to an alternate icon by name, and `resetIcon()` restores the default.
   </Card>
-  <Card title="List icons" icon="ph:list-bullets" href="/api/nitro-dynamic-app-icon#get-available-icons">
+  <Card title="List icons" icon="ph:list-bullets" href="/api/nitro-ui-dynamic-app-icon#get-available-icons">
     `getAvailableIcons()` reads the icons from the native project, so there is no list to keep in sync.
   </Card>
   <Card title="Zero linking" icon="ph:link" href="/getting-started/installation">
@@ -35,7 +35,7 @@ The icons ship inside the app: you declare them in the native projects, then swi
 | iOS      | App Icon sets in an asset catalog                   | Immediately. iOS shows an alert about the change.                       |
 | Android  | `<activity-alias>` entries in `AndroidManifest.xml` | When the app moves to the background, unless `applyImmediately` is set. |
 
-See [Platform behavior](/api/nitro-dynamic-app-icon#platform-behavior) for the details.
+See [Platform behavior](/api/nitro-ui-dynamic-app-icon#platform-behavior) for the details.
 
 ## Requirements
 

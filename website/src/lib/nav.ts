@@ -12,11 +12,11 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: "Docs", href: "/getting-started/overview" },
-  { label: "API", href: "/api/nitro-dynamic-app-icon", section: "/api" },
+  { label: "API", href: "/api/nitro-ui-dynamic-app-icon", section: "/api" },
   { label: "Changelog", href: "/resources/changelog", section: "/resources/changelog" },
 ];
 
-export const npmHref = "https://www.npmjs.com/package/nitro-dynamic-app-icon";
+export const npmHref = "https://www.npmjs.com/package/nitro-ui-dynamic-app-icon";
 
 /** The link for `slug` (base-stripped, no trailing slash): none on the home page. */
 export function activeNavLink(slug: string): NavLink | undefined {

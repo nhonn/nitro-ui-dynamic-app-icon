@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 import { Application, Platform } from 'nitro-ui-core'
 import {
   ScrollView,

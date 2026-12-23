@@ -1,9 +1,9 @@
-# nitro-dynamic-app-icon
+# nitro-ui-dynamic-app-icon
 
 Switch between alternate app icons at runtime on iOS and Android in [NitroUI](https://nitro-ui.com) apps. Built on Nitro 1.0 (`nitro-core`) with Swift and Kotlin implementations.
 
 ```ts
-import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 
 await DynamicAppIcon.setIcon('Dark')
 ```
@@ -13,7 +13,7 @@ The icons ship inside the app: you declare them in the native projects, then swi
 ## Install
 
 ```sh
-bun add nitro-dynamic-app-icon
+bun add nitro-ui-dynamic-app-icon
 bun run nitro-ui prepare
 ```
 
@@ -121,7 +121,7 @@ Keep other intent filters, such as deep links, on `.MainActivity`.
 ## Usage
 
 ```ts
-import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 
 if (DynamicAppIcon.isSupported) {
   DynamicAppIcon.getAvailableIcons() // ['Dark', 'Sunset']

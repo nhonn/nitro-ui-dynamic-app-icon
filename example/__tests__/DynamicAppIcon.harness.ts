@@ -1,4 +1,4 @@
-import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 import { Application, Platform } from 'nitro-ui-core'
 import { describe, expect, it } from 'nitro-ui-harness'
 

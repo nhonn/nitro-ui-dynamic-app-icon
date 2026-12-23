@@ -1,5 +1,5 @@
 {
-  "name": "nitro-dynamic-app-icon",
+  "name": "nitro-ui-dynamic-app-icon",
   "version": "0.0.0",
   "description": "Switch between alternate app icons at runtime on iOS and Android in NitroUI apps, built with Nitro 1.0.",
   "type": "module",
@@ -59,12 +59,12 @@
   "author": "Noah Nguyen <noahnguyen078@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nhonn/nitro-dynamic-app-icon.git",
-    "directory": "packages/nitro-dynamic-app-icon"
+    "url": "git+https://github.com/nhonn/nitro-ui-dynamic-app-icon.git",
+    "directory": "packages/nitro-ui-dynamic-app-icon"
   },
-  "homepage": "https://github.com/nhonn/nitro-dynamic-app-icon#readme",
+  "homepage": "https://github.com/nhonn/nitro-ui-dynamic-app-icon#readme",
   "bugs": {
-    "url": "https://github.com/nhonn/nitro-dynamic-app-icon/issues"
+    "url": "https://github.com/nhonn/nitro-ui-dynamic-app-icon/issues"
   },
   "publishConfig": {
     "access": "public"

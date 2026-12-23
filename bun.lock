@@ -10,9 +10,9 @@
       },
     },
     "example": {
-      "name": "nitro-dynamic-app-icon-example",
+      "name": "nitro-ui-dynamic-app-icon-example",
       "dependencies": {
-        "nitro-dynamic-app-icon": "workspace:*",
+        "nitro-ui-dynamic-app-icon": "workspace:*",
         "nitro-ui-cli": "0.7.0",
         "nitro-ui-core": "0.7.0",
         "nitro-ui-renderer": "0.7.0",
@@ -24,8 +24,8 @@
         "typescript": "7.1.2",
       },
     },
-    "packages/nitro-dynamic-app-icon": {
-      "name": "nitro-dynamic-app-icon",
+    "packages/nitro-ui-dynamic-app-icon": {
+      "name": "nitro-ui-dynamic-app-icon",
       "version": "0.0.0",
       "dependencies": {
         "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
@@ -281,9 +281,9 @@
 
     "nitro-networking": ["nitro-networking@0.7.0", "", { "dependencies": { "event-target-shim": "5.0.1", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "web-streams-polyfill": "4.2.0" } }, "sha512-c5K/TDcQXsYI5eK8kuor4IhWnHGUb5zNNQyZvLqSmkuMPDxbWdQ9ly58KeQrJwLgikNNtgRHjt2L0z2n8R6tlw=="],
 
-    "nitro-dynamic-app-icon": ["nitro-dynamic-app-icon@workspace:packages/nitro-dynamic-app-icon"],
+    "nitro-ui-dynamic-app-icon": ["nitro-ui-dynamic-app-icon@workspace:packages/nitro-ui-dynamic-app-icon"],
 
-    "nitro-dynamic-app-icon-example": ["nitro-dynamic-app-icon-example@workspace:example"],
+    "nitro-ui-dynamic-app-icon-example": ["nitro-ui-dynamic-app-icon-example@workspace:example"],
 
     "nitro-ui-bundler": ["nitro-ui-bundler@0.7.0", "", { "dependencies": { "launch-editor": "^2.14.1", "nitro-hermes": "0.7.0", "nitro-networking": "0.7.0", "nitro-ui-core": "0.7.0", "nitro-ui-dev": "0.7.0", "nitro-ui-renderer": "0.7.0", "nitro-ui-runtime": "0.7.0", "oxc-transform-react": "0.156.0", "oxc-walker": "^1.1.1", "react-refresh": "^0.19.0", "rolldown": "1.4.0", "shiki": "^4.4.3", "source-map-js": "1.3.0", "zod": "4.6.7" } }, "sha512-Kg61RE4lY+Bzdq7R4EqnLcoXuRi1tkDFqM9pPrTuGJyo7zKYgR8hH7kGvhMT/9XX3dsvdK2HElUeg7JFPnIZFg=="],
 

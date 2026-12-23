@@ -7,7 +7,7 @@ const samples = [
   {
     id: "switch",
     label: "Switch",
-    code: `import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+    code: `import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 
 if (DynamicAppIcon.isSupported) {
   await DynamicAppIcon.setIcon('Dark')
@@ -16,7 +16,7 @@ if (DynamicAppIcon.isSupported) {
   {
     id: "list",
     label: "List",
-    code: `import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+    code: `import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 
 DynamicAppIcon.getAvailableIcons() // ['Dark', 'Sunset']
 DynamicAppIcon.getCurrentIcon() // 'Dark'`,
@@ -24,7 +24,7 @@ DynamicAppIcon.getCurrentIcon() // 'Dark'`,
   {
     id: "reset",
     label: "Reset",
-    code: `import { DynamicAppIcon } from 'nitro-dynamic-app-icon'
+    code: `import { DynamicAppIcon } from 'nitro-ui-dynamic-app-icon'
 
 await DynamicAppIcon.resetIcon()
 DynamicAppIcon.getCurrentIcon() // undefined`,
@@ -40,7 +40,7 @@ DynamicAppIcon.getCurrentIcon() // undefined`,
         title="Switch icons from TypeScript"
         subtitle="Declare your icons in the native projects, then switch between them by name."
       />
-      <a href="/api/nitro-dynamic-app-icon" class:list={[buttonSecondary, "mt-8"]}>Read the API</a>
+      <a href="/api/nitro-ui-dynamic-app-icon" class:list={[buttonSecondary, "mt-8"]}>Read the API</a>
     </div>
     <div data-landing-showcase class="landing-showcase min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       <div role="tablist" aria-label="Code samples" class="flex border-b border-border px-2">

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "nitro-dynamic-app-icon-website",
+      "name": "nitro-ui-dynamic-app-icon-website",
       "dependencies": {
         "@cloudflare/nimbus-docs": "^0.21.0",
         "@fontsource-variable/dm-sans": "^5.3.1",

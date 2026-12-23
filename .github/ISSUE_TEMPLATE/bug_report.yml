@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in nitro-dynamic-app-icon does not work as documented.
+description: Something in nitro-ui-dynamic-app-icon does not work as documented.
 labels: [bug]
 body:
   - type: textarea
@@ -39,7 +39,7 @@ body:
       label: Environment
       description: Package and SDK versions, plus the device or simulator.
       value: |
-        - nitro-dynamic-app-icon:
+        - nitro-ui-dynamic-app-icon:
         - nitro-ui-renderer:
         - nitro-core:
         - Xcode / Android Gradle Plugin:
