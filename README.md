@@ -61,6 +61,8 @@ bun run android --device <adb-serial>
 
 Restore the skills on a fresh clone with `bunx skills install`.
 
+Part of [OtterSpark OSS](https://oss.otterspark.xyz/).
+
 ## License
 
 [MIT](LICENSE)
